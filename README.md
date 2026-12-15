@@ -227,7 +227,7 @@ mvn clean package -pl en16931-purifier-cli
 
 # News and noteworthy
 
-v2.0.0 - work in progress
+v2.0.0 - 2026-12-15
 * Java 21 is the minimum requirement (previously Java 17)
 * Requires at least ph-commons 12.9.2
 * The dependency management now imports the BOMs of ph-commons, ph-ubl and ph-cii instead of their parent POMs
