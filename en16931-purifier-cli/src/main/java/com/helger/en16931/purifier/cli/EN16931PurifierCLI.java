@@ -46,7 +46,7 @@ import com.helger.en16931.basics.EEN16931Edition;
 import com.helger.en16931.basics.EEN16931SyntaxKind;
 import com.helger.en16931.purifier.AbstractEN16931Purifier;
 import com.helger.en16931.purifier.EN16931Purifiers;
-import com.helger.en16931.purifier.PurifierVersion;
+import com.helger.en16931.purifier.CPurifierVersion;
 import com.helger.io.file.FileSystemIterator;
 import com.helger.io.file.FileSystemRecursiveIterator;
 import com.helger.io.file.FilenameHelper;
@@ -359,9 +359,9 @@ public class EN16931PurifierCLI implements Callable <Integer>
   public static void main (final String [] aArgs)
   {
     LOGGER.info ("EN 16931 Purifier v" +
-                 PurifierVersion.BUILD_VERSION +
+                 CPurifierVersion.BUILD_VERSION +
                  " (build " +
-                 PurifierVersion.BUILD_TIMESTAMP +
+                 CPurifierVersion.BUILD_TIMESTAMP +
                  ")");
 
     final CommandLine cmd = new CommandLine (new EN16931PurifierCLI ());

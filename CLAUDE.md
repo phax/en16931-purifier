@@ -24,7 +24,7 @@ mvn clean package -pl en16931-purifier-cli
 # Output: en16931-purifier-cli/target/en16931-purifier-cli-full.jar
 ```
 
-Requires Java 17+.
+Requires Java 21+.
 
 ## Module Structure
 
@@ -56,7 +56,7 @@ com.helger.en16931.purifier
     UBL21InvoicePurifier / UBL21CreditNotePurifier
     UBL25InvoicePurifier / UBL25CreditNotePurifier
     CIID16BPurifier / CIID25APurifier
-  PurifierVersion          build version constants loaded from properties
+  CPurifierVersion         build version constants loaded from properties
 
 com.helger.en16931.purifier.rule
   PurificationRuleSet      whitelist of one document type, holds the rule tree

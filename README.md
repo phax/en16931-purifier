@@ -9,7 +9,7 @@
 
 Purifier for EN 16931 invoices in the UBL and the CII syntax.
 
-This is a Java 17+ library that removes everything from an electronic invoice that is **not** part of the EN 16931 core message, and writes the result as an XML Schema valid document in the same syntax.
+This is a Java 21+ library that removes everything from an electronic invoice that is **not** part of the EN 16931 core message, and writes the result as an XML Schema valid document in the same syntax.
 Typical candidates for removal are syntax elements that carry no business term at all (like `ext:UBLExtensions`, `cbc:UBLVersionID` or `cbc:UUID`), extension data of a CIUS or of a specific ERP system, non standardized attributes (like `schemeAgencyID` or `languageID`) and XML comments.
 
 The input syntax is also the output syntax - this project is not a converter.
@@ -217,7 +217,7 @@ The test suite verifies for every test document that the purified result raises 
 
 # Building
 
-Requires Java 17 or higher.
+Requires Java 21 or higher.
 
 ```bash
 mvn clean install                # Build and test everything
@@ -227,11 +227,13 @@ mvn clean package -pl en16931-purifier-cli
 
 # News and noteworthy
 
-v1.1.1 - work in progress
+v2.0.0 - work in progress
+* Java 21 is the minimum requirement (previously Java 17)
 * Requires at least ph-commons 12.9.2
 * The dependency management now imports the BOMs of ph-commons, ph-ubl and ph-cii instead of their parent POMs
 * Updated to ph-commons 12.9.2, ph-ubl 10.3.0 and ph-cii 4.1.4
-* `PurifierVersion` now reads the version via `BuildVersionInfo` from ph-commons 12.9.2
+* Renamed `PurifierVersion` to `CPurifierVersion`
+* `CPurifierVersion` now reads the version via `BuildVersionInfo` from ph-commons 12.9.2
 
 v1.1.0 - 2026-09-05
 * Now using the shared [en16931-basics](https://github.com/phax/en16931-basics) library for the facts about the standard

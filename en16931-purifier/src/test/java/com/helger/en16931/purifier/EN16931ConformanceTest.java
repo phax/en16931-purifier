@@ -40,7 +40,6 @@ import com.helger.phive.api.execute.ValidationExecutionManager;
 import com.helger.phive.api.executorset.ValidationExecutorSetRegistry;
 import com.helger.phive.api.result.ValidationResult;
 import com.helger.phive.api.result.ValidationResultList;
-import com.helger.phive.api.validity.IValidityDeterminator;
 import com.helger.phive.en16931.EN16931Validation;
 import com.helger.phive.xml.source.IValidationSourceXML;
 import com.helger.phive.xml.source.ValidationSourceXML;
@@ -66,8 +65,7 @@ public final class EN16931ConformanceTest
   private static ICommonsSortedSet <String> _getAllFailedRuleIDs (@NonNull final DVRCoordinate aVID,
                                                                   @NonNull final File aFile)
   {
-    final ValidationResultList aResultList = ValidationExecutionManager.executeValidation (IValidityDeterminator.createDefault (),
-                                                                                           VES_REGISTRY.getOfID (aVID),
+    final ValidationResultList aResultList = ValidationExecutionManager.executeValidation (VES_REGISTRY.getOfID (aVID),
                                                                                            ValidationSourceXML.create (new FileSystemResource (aFile)));
     assertNotNull (aResultList);
 

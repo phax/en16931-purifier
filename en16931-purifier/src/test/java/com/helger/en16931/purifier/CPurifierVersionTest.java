@@ -17,30 +17,24 @@
  */
 package com.helger.en16931.purifier;
 
-import com.helger.annotation.concurrent.Immutable;
-import com.helger.base.version.BuildVersionInfo;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+
+import org.junit.Test;
 
 /**
- * Contains application wide constants.
+ * Test class for class {@link CPurifierVersion}.
  *
  * @author Philip Helger
  */
-@Immutable
-public final class PurifierVersion
+public final class CPurifierVersionTest
 {
-  /** Current version - from properties file */
-  public static final String BUILD_VERSION;
-  /** Build timestamp - from properties file */
-  public static final String BUILD_TIMESTAMP;
-
-  static
+  @Test
+  public void testBasic ()
   {
-    final BuildVersionInfo aInfo = BuildVersionInfo.readFromClassPath (PurifierVersion.class,
-                                                                       "purifier-version.properties");
-    BUILD_VERSION = aInfo.getVersion ();
-    BUILD_TIMESTAMP = aInfo.getTimestamp ();
+    assertNotNull (CPurifierVersion.BUILD_VERSION);
+    assertNotEquals ("undefined", CPurifierVersion.BUILD_VERSION);
+    assertNotNull (CPurifierVersion.BUILD_TIMESTAMP);
+    assertNotEquals ("undefined", CPurifierVersion.BUILD_TIMESTAMP);
   }
-
-  private PurifierVersion ()
-  {}
 }
